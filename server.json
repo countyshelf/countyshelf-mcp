@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.countyshelf/mcp",
+  "title": "CountyShelf — US Building Permits, Contractors, Zoning & Deeds",
+  "description": "US building permits, licensed contractors, zoning rules, and commercial deeds (Zero-PII).",
+  "version": "1.0.0",
+  "websiteUrl": "https://countyshelf.com/docs/mcp",
+  "repository": {
+    "url": "https://github.com/countyshelf/countyshelf-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://countyshelf.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "CountyShelf Bearer API key with mcp:read scope (https://countyshelf.com/app/api-keys/)",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Your CountyShelf scoped API key (mcp:read)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
