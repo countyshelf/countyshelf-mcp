@@ -50,6 +50,16 @@ claude mcp add --transport http countyshelf https://countyshelf.com/mcp \
   --header "Authorization: Bearer cs_live_YOUR_API_KEY"
 ```
 
+### Install as an Agent Skill (`SKILL.md`)
+
+Install the ready-to-use **[`countyshelf-commercial-construction` Agent Skill](./skills/countyshelf-commercial-construction/SKILL.md)** in Claude Code, Cursor, Codex, or any Agent Skills-compatible coding assistant:
+
+```bash
+npx skills add countyshelf/countyshelf-mcp
+```
+
+The skill teaches AI agents how to query permits, verify licensed commercial contractors, cite PostGIS zoning rules, enforce Zero-PII guardrails, and chain CountyShelf with HubSpot, Slack, Clay, and n8n workflows. See the [Construction & Real Estate AI Agent MCP Guide](https://countyshelf.com/guides/construction-real-estate-ai-agent-mcp/).
+
 ---
 
 ## Available MCP Tools (8 Tools)
