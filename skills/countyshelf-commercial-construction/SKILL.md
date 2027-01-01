@@ -43,20 +43,22 @@ claude mcp add --transport http countyshelf https://countyshelf.com/mcp \
 }
 ```
 
-## 2. Tool Selection Guide (8 Read-Only Zero-PII Tools)
+## 2. Tool Selection Guide (10 Read-Only / Scoped Zero-PII Tools)
 
 Choose the narrowest tool for the job and keep `limit` conservative (`5`–`10`, hard cap `25`) to conserve the user's Pay-As-You-Go credits:
 
 | Task | Tool | Key Arguments |
 | :--- | :--- | :--- |
-| Find recent commercial or trade permits | `search_permits` | `state`, `city`, `trade_category`, `is_commercial`, `min_valuation_usd`, `status`, `since_days`, `query`, `limit` |
-| Research a licensed business contractor | `get_contractor_profile` | `contractor_name` or `contractor_slug` or `contractor_uid`, optional `state`, `city`, `limit` |
-| Check zoning rules, FAR, max height, ADU | `get_zoning_rules` | `state`, `city`, `zoning_code` or `district`, or `latitude` + `longitude`, `limit` |
+| Find commercial, equipment-spec, or pre-issuance permits | `search_permits` | `state`, `city`, `trade_category`, `is_commercial`, `min_valuation_usd`, `equipment_tag`, `recurring_service`, `roof_material`, `procurement_stage`, `spec_match_mode` (`confirmed_permit` \| `contractor_history` \| `either`), `limit` |
+| Research a licensed contractor & equipment history | `get_contractor_profile` | `contractor_name` or `contractor_slug` or `contractor_uid`, optional `state`, `city`, `limit` |
+| Check zoning rules, FAR, max height, ADU & citations | `get_zoning_rules` | `state`, `city`, `zoning_code` or `district`, or `latitude` + `longitude`, `limit` |
 | Pull unified permit + deed parcel timeline | `get_parcel_history` | `apn_parcel_number` or `address`, optional `state`, `city`, `zip`, `limit` |
 | Track commercial property transfers / deeds | `search_deeds` | `state`, `county`, `is_commercial`, `min_consideration_usd`, `since_days`, `query`, `limit` |
 | Surface grouped commercial buying signals | `search_business_events` | `prompt` (plain English) or `state`, `city`, `event_type`, `vertical`, `min_valuation_usd`, `limit` |
 | Manage daily Email / Slack / CRM monitors | `manage_lead_monitor` | `action` (`preview`, `list`, `create`, `evaluate`), `prompt`, `delivery_channel`, `destination_url`, `min_icp_score` |
 | Record CRM deal outcomes for ICP scoring | `record_lead_feedback` | `monitor_uid`, `event_key`, `outcome` (`WON`, `QUALIFIED`, `LOST`, `DISMISSED`), `feature_snapshot` |
+| Forecast municipal permit approval timelines | `get_approval_benchmarks` | `state`, `city`, `trade_category`, `is_commercial`, `valuation_band`, `limit` |
+| Find verifiable arm's-length pre-permit triggers | `search_prepermit_triggers` | `state`, `city`, `county`, `signal_strength_tier`, `trigger_code`, `arms_length_only`, `limit` |
 
 ## 3. Core Multi-Step Playbooks
 
@@ -78,7 +80,7 @@ See `references/mcp-workflows.md` for full JSON-RPC request payloads and multi-M
 
 ## 4. Mandatory Data Accuracy & Privacy Rules
 
-- **Verify freshness before claiming recency:** Always report `source_last_updated` and `feed_freshness_badge` returned by `search_permits`, `get_parcel_history`, and `search_deeds`. If `is_historical_stale` is `true`, state the archive cutoff clearly.
-- **Cite official zoning sources:** When summarizing `get_zoning_rules`, include the returned `district_code` and `citation_section`. Never invent missing FAR, setback, height, or ADU values when a field is `null`.
+- **Verify freshness & spec coverage before quoting counts:** Always report `source_last_updated`, `feed_freshness_badge`, and (when filtering equipment specs) `spec_extraction_coverage`. If confirmed permit matches are sparse, re-query with `spec_match_mode="contractor_history"` or `"either"` rather than assuming coverage is small.
+- **Cite official zoning sources:** When summarizing `get_zoning_rules`, include the returned `district_code`, `citation_section`, `official_citation_link`, and `source_snippet`. Never invent missing FAR, setback, height, or ADU values when a field is `null`.
 - **Zero-PII-by-Design discipline:** CountyShelf strips natural-person homeowner PII and returns commercial job sites, 100-block generalized residential locations, and licensed business contractors only. Never attempt to infer or scrape personal homeowner contact details.
 - **Credit stewardship:** Protocol discovery (`initialize`, `ping`, `tools/list`) costs `0` credits. Data-returning `tools/call` requests deduct Pay-As-You-Go credits atomically; avoid speculative broad queries and ask the user before running large multi-city loops.

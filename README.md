@@ -62,18 +62,20 @@ The skill teaches AI agents how to query permits, verify licensed commercial con
 
 ---
 
-## Available MCP Tools (8 Tools)
+## Available MCP Tools (10 Tools)
 
 | Tool | Description |
 | :--- | :--- |
-| `search_permits` | Search Zero-PII US municipal building permits by state, city, ZIP, trade (`solar`, `roofing`, `hvac`, `commercial`, `electrical`, `plumbing`, etc.), valuation range, status, or keyword. |
-| `get_contractor_profile` | Look up a verified licensed business contractor profile, trade specializations, active permit volume, and recent public permits. |
-| `get_zoning_rules` | Retrieve municipal zoning district rules (max height, FAR, setbacks, lot coverage, ADU status) and source citations. |
+| `search_permits` | Search Zero-PII US municipal building permits by state, city, ZIP, trade, valuation, status, equipment tags (`rooftop_rtu`, `tpo_roof`, `type1_kitchen_hood`, `switchgear_400a_plus`), recurring-service triggers (`hood_cleaning_quarterly`, `fire_sprinkler_nfpa25`), procurement stage (`pre_issuance_early`), and match mode (`confirmed_permit` vs `contractor_history`). |
+| `get_contractor_profile` | Look up a verified licensed business contractor profile, historical equipment rollup & spec coverage, trade specializations, active permit volume, and recent public permits. |
+| `get_zoning_rules` | Retrieve municipal zoning district rules (max height, FAR, setbacks, lot coverage, ADU status), official ordinance citation links, and source snippets. |
 | `get_parcel_history` | Pull 3-vertical parcel intelligence combining building permits, Time Machine status events, and commercial county deeds by APN or address. |
 | `search_deeds` | Search US county commercial deeds and corporate property transfers by state, county, transfer type, consideration range, APN, or entity name. |
 | `search_business_events` | Group raw commercial permits into scored B2B buying events (New Tenant Move-In, Change of Use, Commercial Expansion, New Signage) using natural language or structured filters. |
 | `manage_lead_monitor` | List, preview, create, or evaluate plain-English AI Lead Monitors delivering daily scored alerts to Email, Slack, or HubSpot/CRM webhooks. |
 | `record_lead_feedback` | Record CRM deal outcomes (`WON`, `QUALIFIED`, `LOST`, `DISMISSED`) on a Lead Monitor to refine future ICP scoring. |
+| `get_approval_benchmarks` | Retrieve Time-Machine municipal permit approval timelines (`p25`/`p50`/`p75`/`p90` days), calibrated forecasts, 90-day stall rates, and revision transition rates by city, trade, and valuation band. |
+| `search_prepermit_triggers` | Search arm's-length-scrubbed commercial deed transfers and pre-issuance early-filing signals with explicit public-record evidence bullets (zero black-box ML scores). |
 
 ---
 
