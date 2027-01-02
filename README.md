@@ -62,7 +62,7 @@ The skill teaches AI agents how to query permits, verify licensed commercial con
 
 ---
 
-## Available MCP Tools (10 Tools)
+## Available MCP Tools (11 Tools)
 
 | Tool | Description |
 | :--- | :--- |
@@ -76,6 +76,7 @@ The skill teaches AI agents how to query permits, verify licensed commercial con
 | `record_lead_feedback` | Record CRM deal outcomes (`WON`, `QUALIFIED`, `LOST`, `DISMISSED`) on a Lead Monitor to refine future ICP scoring. |
 | `get_approval_benchmarks` | Retrieve Time-Machine municipal permit approval timelines (`p25`/`p50`/`p75`/`p90` days), calibrated forecasts, 90-day stall rates, and revision transition rates by city, trade, and valuation band. |
 | `search_prepermit_triggers` | Search arm's-length-scrubbed commercial deed transfers and pre-issuance early-filing signals with explicit public-record evidence bullets (zero black-box ML scores). |
+| `search_planning_pipeline` | Search Zero-PII municipal pre-permit Planning Commission dockets, rezonings, site development plans, BPDA Article 80 / SF Pipeline / NYC ZAP entitlements, and commercial zoning hearings 6–18 months before building permit issuance. |
 
 ---
 

@@ -43,7 +43,7 @@ claude mcp add --transport http countyshelf https://countyshelf.com/mcp \
 }
 ```
 
-## 2. Tool Selection Guide (10 Read-Only / Scoped Zero-PII Tools)
+## 2. Tool Selection Guide (11 Read-Only / Scoped Zero-PII Tools)
 
 Choose the narrowest tool for the job and keep `limit` conservative (`5`–`10`, hard cap `25`) to conserve the user's Pay-As-You-Go credits:
 
@@ -59,6 +59,7 @@ Choose the narrowest tool for the job and keep `limit` conservative (`5`–`10`,
 | Record CRM deal outcomes for ICP scoring | `record_lead_feedback` | `monitor_uid`, `event_key`, `outcome` (`WON`, `QUALIFIED`, `LOST`, `DISMISSED`), `feature_snapshot` |
 | Forecast municipal permit approval timelines | `get_approval_benchmarks` | `state`, `city`, `trade_category`, `is_commercial`, `valuation_band`, `limit` |
 | Find verifiable arm's-length pre-permit triggers | `search_prepermit_triggers` | `state`, `city`, `county`, `signal_strength_tier`, `trigger_code`, `arms_length_only`, `limit` |
+| Track pre-permit Planning Commission, site plans & rezonings | `search_planning_pipeline` | `state`, `city`, `case_type`, `status`, `commercial_subvertical`, `vendor_need`, `min_sqft`, `min_units`, `q`, `limit` |
 
 ## 3. Core Multi-Step Playbooks
 

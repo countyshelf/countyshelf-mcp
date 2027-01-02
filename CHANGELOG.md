@@ -2,6 +2,11 @@
 
 All notable changes to the CountyShelf MCP quickstart, registry manifest (`server.json`), and Agent Skill (`SKILL.md`) are documented in this file.
 
+## [1.1.0] - 2027-01-02
+
+### Added
+- Documented the 11th live MCP tool: `search_planning_pipeline` (Zero-PII municipal pre-permit Planning Commission dockets, rezonings, site development plans, BPDA Article 80 / SF Pipeline / NYC ZAP entitlements, and commercial zoning hearings 6–18 months before building permit issuance).
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
